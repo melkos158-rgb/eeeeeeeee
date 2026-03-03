@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnimeFlix - Anime</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0f0f0f;
+    --card:#181818;
+    --purple:#8b5cf6;
+    --purple-glow:#a78bfa;
+    --text:#ffffff;
+    --gray:#b3b3b3;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* NAV */
+
+.nav{
+    position:fixed;
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    z-index:1000;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:800;
+    color:var(--purple);
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    height:70vh;
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:flex-end;
+    padding:60px;
+    position:relative;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, #0f0f0f 5%, transparent 60%);
+}
+
+.hero-content{
+    z-index:2;
+    max-width:600px;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.genres{
+    color:var(--gray);
+    margin-bottom:15px;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:var(--purple);
+    color:white;
+}
+
+.btn-primary:hover{
+    box-shadow:0 0 15px var(--purple-glow);
+    transform:scale(1.05);
+}
+
+/* DESCRIPTION */
+
+.description{
+    padding:40px 60px;
+    color:var(--gray);
+}
+
+/* EPISODES */
+
+.episodes{
+    padding:0 60px 60px 60px;
+}
+
+.episode-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:15px;
+}
+
+.episode{
+    background:var(--card);
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.episode:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px var(--purple);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+    .hero{
+        padding:30px;
+        height:60vh;
+    }
+    .description,
+    .episodes{
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+    <div class="logo" onclick="goHome()">AnimeFlix</div>
+</div>
+
+<div class="hero" id="hero">
+    <div class="hero-content">
+        <h1 id="title">Loading...</h1>
+        <div class="genres" id="genres"></div>
+        <button class="btn btn-primary" onclick="watchEpisode(1)">Дивитися 1 серію</button>
+    </div>
+</div>
+
+<div class="description" id="description"></div>
+
+<div class="episodes">
+    <h2>Серії</h2>
+    <div class="episode-list" id="episodeList"></div>
+</div>
+
+<script>
+const animeDatabase = {
+    "Attack on Titan":{
+        background:"https://images.alphacoders.com/736/736461.jpg",
+        genres:"Екшен • Драма • Темне фентезі",
+        description:"Людство ховається за стінами від титанів. Молодий Ерен мріє знищити їх усіх.",
+        episodes:12
+    },
+    "Naruto":{
+        background:"https://images.alphacoders.com/605/605592.jpg",
+        genres:"Шонен • Пригоди • Бойові мистецтва",
+        description:"Історія ніндзя Наруто, який мріє стати Хокаге.",
+        episodes:24
+    }
+};
+
+function getQueryParam(param){
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+}
+
+function loadAnime(){
+    const name = getQueryParam("title") || "Attack on Titan";
+    const data = animeDatabase[name];
+
+    if(!data) return;
+
+    document.getElementById("title").textContent = name;
+    document.getElementById("genres").textContent = data.genres;
+    document.getElementById("description").textContent = data.description;
+    document.getElementById("hero").style.backgroundImage = `url('${data.background}')`;
+
+    const episodeList = document.getElementById("episodeList");
+    for(let i=1;i<=data.episodes;i++){
+        const ep = document.createElement("div");
+        ep.classList.add("episode");
+        ep.textContent = "Серія " + i;
+        ep.onclick = ()=> watchEpisode(i);
+        episodeList.appendChild(ep);
+    }
+}
+
+function watchEpisode(ep){
+    const name = document.getElementById("title").textContent;
+    window.location.href = `watch.html?title=${encodeURIComponent(name)}&ep=${ep}`;
+}
+
+function goHome(){
+    window.location.href="index.html";
+}
+
+loadAnime();
+</script>
+
+</body>
+</html>

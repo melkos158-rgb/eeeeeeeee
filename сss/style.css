@@ -1,0 +1,35 @@
+h1 {
+    color: rgb(251, 251, 251);
+  }
+  header {
+    background: #111;
+    padding: 15px 40px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    height: 60px;
+}
+h2 {
+    color: rgb(207, 11, 11);
+}
+h3 {
+    color: rgb(95, 0, 0);
+}
+  h4 {
+    color: rgb(6, 31, 95);
+}
+h5 {
+    color: rgb(54, 66, 135);
+}
+p {
+    color: rgb(69, 2, 84);
+}
+a   {
+    color: rgb(255, 255, 255);
+} 
